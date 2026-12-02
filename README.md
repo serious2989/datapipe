@@ -212,21 +212,25 @@ Register in API: add new route in `app/api/pipelines.py`.
 
 ---
 
-# 🎯 Portfolio Showcase
+## 📦 What's Inside
 
-This project demonstrates:
+The project is organized into independent modules:
 
-✅ **Python OOP** — Abstract base classes, inheritance, polymorphism  
-✅ **Async/Await** — Non-blocking I/O for concurrent data fetching  
-✅ **SQLAlchemy + SQLModel** — ORM models, relationships, migrations-ready  
-✅ **Pydantic v2** — Request/response schema validation  
-✅ **Pandas** — DataFrame transformations, cleaning, normalization  
-✅ **FastAPI** — REST API with automatic Swagger docs  
-✅ **Testing** — pytest for individual components and integration  
-✅ **Docker** — Containerized PostgreSQL + app  
-✅ **Real-world patterns** — Adapted from production telecom data processing  
+| Module | Purpose |
+|--------|---------|
+| `app/base.py` | ABC base classes for extractors, transformers, and loaders |
+| `app/services/extractor.py` | CSV data extraction (local files and HTTP URLs) |
+| `app/services/transformer.py` | DataFrame cleaning & transformation (dedup, phone normalization, product categorization) |
+| `app/services/loader.py` | Writing to PostgreSQL and SQLite |
+| `app/services/orchestrator.py` | OrdersETL pipeline orchestration with DB result tracking |
+| `app/api/pipelines.py` | REST endpoints for triggering and monitoring pipelines |
+| `app/models.py` | SQLModel ORM models for run tracking |
+| `app/schemas.py` | Pydantic v2 validation schemas |
+| `tests/test_pipeline.py` | pytest unit tests for individual components |
 
-👉 Companion project: [ProvisioningEngine](https://github.com/serious2989/provisioning-engine) (FastAPI service for teleco provisioning)
+Also includes Dockerfile and docker-compose.yml for running with PostgreSQL locally.
+
+👉 Companion project: [ProvisioningEngine](https://github.com/serious2989/provisioning-engine) — FastAPI service for telecom provisioning.
 
 ---
 
