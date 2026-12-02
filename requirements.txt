@@ -1,0 +1,31 @@
+# FastAPI + REST API framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# ORM & Database
+sqlalchemy==2.0.36
+sqlmodel==0.0.22
+psycopg2-binary==2.9.10
+asyncpg==0.30.0
+
+# Data processing
+pandas==2.2.3
+
+# HTTP clients (sync for dev, async for concurrent)
+requests==2.32.3
+aiohttp==3.11.11
+
+# Validation
+pydantic==2.10.4
+
+# Logging
+loguru==0.7.3
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0
+pytest-cov==6.0.0
+httpx==0.28.1
+
+# Dev tools
+python-dotenv==1.0.1
